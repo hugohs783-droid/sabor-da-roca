@@ -1,0 +1,1085 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#102f1b" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Sabor da Roça" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png" />
+  <link rel="apple-touch-icon" sizes="512x512" href="./icon.png" />
+  <link rel="apple-touch-icon-precomposed" href="./apple-touch-icon.png" />
+  <link rel="icon" type="image/png" sizes="512x512" href="./icon.png" />
+  <title>Sabor da Roça — Queijos Artesanais</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Sidebar (Desktop) -->
+    <aside class="sidebar" aria-label="Menu principal">
+      <div class="brand">
+        <img src="icon.png?v=2" alt="Logo Sabor da Roça" class="brand-logo-img" />
+        <div>
+          <h1 class="brand-title">Sabor da Roça</h1>
+          <p class="brand-subtitle">Queijos Artesanais</p>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <button class="nav-item active" data-tab="dashboard" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>
+          <span>Visão Geral</span>
+        </button>
+        <button class="nav-item" data-tab="leite" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg>
+          <span>Tiradas de Leite</span>
+        </button>
+        <button class="nav-item" data-tab="vendas" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+          <span>Vendas de Queijos</span>
+        </button>
+        <button class="nav-item" data-tab="gastos" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+          <span>Compras e Gastos</span>
+        </button>
+        <button class="nav-item" data-tab="racao" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
+          <span>Estoque e Ração</span>
+        </button>
+        <button class="nav-item" data-tab="atividades" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+          <span>Atividades</span>
+          <span class="nav-badge hidden" id="sidebar-alert-badge">0</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <button class="btn btn-outline btn-full" id="btn-open-data-desktop" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          <span>Relatórios e Backup</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <div class="main-wrapper">
+      <!-- Top Header -->
+      <header class="topbar">
+        <div class="topbar-row-main">
+          <div class="topbar-left">
+            <div class="mobile-brand">
+              <img src="icon.png?v=2" alt="Sabor da Roça" class="mobile-brand-logo" />
+              <span class="mobile-brand-name">Sabor da Roça</span>
+            </div>
+            <h2 class="page-title" id="page-title">Visão Geral</h2>
+          </div>
+
+          <button class="topbar-action-circle mobile-only-btn" id="btn-open-data-mobile" type="button" title="Relatórios e Backup" aria-label="Relatórios e Backup">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          </button>
+        </div>
+
+        <div class="topbar-actions">
+          <div class="month-picker" aria-label="Selecionar mês e ano">
+            <button class="icon-btn month-nav-btn" id="btn-prev-month" type="button" title="Mês anterior" aria-label="Mês anterior">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+            </button>
+            <div class="month-display-wrap">
+              <svg class="month-cal-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+              <span class="month-display-label" id="global-month-label">Dezembro 2026</span>
+              <input type="month" id="global-month-input" class="month-input-overlay" aria-label="Mês e Ano" />
+            </div>
+            <button class="icon-btn month-nav-btn" id="btn-next-month" type="button" title="Próximo mês" aria-label="Próximo mês">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <!-- Tab Panels -->
+      <main class="content-area">
+        <!-- ===================== ABA 1: VISÃO GERAL ===================== -->
+        <section class="tab-panel active" id="tab-dashboard" aria-labelledby="page-title">
+          <!-- Alertas e Próximos Lembretes (7 dias) -->
+          <div class="card alerts-panel" id="dashboard-alerts-card">
+            <div class="card-header">
+              <div class="card-title-group">
+                <span class="title-icon amber">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                </span>
+                <div>
+                  <h3>Alerta do Dia</h3>
+                  <p class="card-subtitle">Compromisso principal de hoje ou próximo lembrete</p>
+                </div>
+              </div>
+              <button class="btn btn-ghost btn-sm" id="btn-ver-mais-alertas" data-goto="atividades" type="button">Visualizar mais →</button>
+            </div>
+            <div class="alerts-list alerts-single" id="dashboard-alerts-list"></div>
+          </div>
+
+          <!-- Cards de Resumo do Mês -->
+          <div class="kpi-grid kpi-grid-4">
+            <div class="card kpi-card kpi-green">
+              <div class="kpi-header">
+                <span class="kpi-label">Total Vendido em Queijos</span>
+                <span class="kpi-icon green">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
+                </span>
+              </div>
+              <div class="kpi-value" id="kpi-vendas-valor">R$ 0,00</div>
+              <div class="kpi-meta" id="kpi-vendas-qtd">0 peças vendidas no mês</div>
+            </div>
+
+            <div class="card kpi-card kpi-coral">
+              <div class="kpi-header">
+                <span class="kpi-label">Total de Gastos e Compras</span>
+                <span class="kpi-icon coral">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 18 13.5 8.5 8.5 13.5 1 6"/><polyline points="17 18 23 18 23 12"/></svg>
+                </span>
+              </div>
+              <div class="kpi-value" id="kpi-gastos-valor">R$ 0,00</div>
+              <div class="kpi-meta" id="kpi-gastos-meta">0 lançamentos no mês</div>
+            </div>
+
+            <div class="card kpi-card kpi-saldo" id="kpi-saldo-card">
+              <div class="kpi-header">
+                <span class="kpi-label">Saldo / Lucro Líquido</span>
+                <span class="kpi-icon blue" id="kpi-saldo-icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+                </span>
+              </div>
+              <div class="kpi-value" id="kpi-saldo-valor">R$ 0,00</div>
+              <div class="kpi-meta" id="kpi-saldo-meta">Vendas menos Gastos</div>
+            </div>
+
+            <div class="card kpi-card kpi-blue">
+              <div class="kpi-header">
+                <span class="kpi-label">Leite Produzido no Mês</span>
+                <span class="kpi-icon blue">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg>
+                </span>
+              </div>
+              <div class="kpi-value" id="kpi-leite-valor">0 L</div>
+              <div class="kpi-meta" id="kpi-leite-meta">0 tiradas no mês</div>
+            </div>
+          </div>
+
+          <!-- Faturas dos Cartões por Mês -->
+          <div class="card invoices-panel" id="dashboard-invoices-card">
+            <div class="card-header">
+              <div class="card-title-group">
+                <span class="title-icon blue">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+                </span>
+                <div>
+                  <h3>Faturas dos Cartões por Mês</h3>
+                  <p class="card-subtitle">Projeção das parcelas pendentes em cada cartão (Janeiro, Fevereiro, Março...)</p>
+                </div>
+              </div>
+              <button class="btn btn-ghost btn-sm" data-goto="gastos" type="button">Ver gastos →</button>
+            </div>
+            <div class="invoices-grid" id="dashboard-invoices-list"></div>
+          </div>
+
+          <!-- Gráficos -->
+          <div class="charts-grid">
+            <div class="card chart-card">
+              <div class="card-header">
+                <div>
+                  <h3>Entradas vs. Saídas</h3>
+                  <p class="card-subtitle" id="chart-bar-subtitle">Comparativo dos últimos 6 meses</p>
+                </div>
+                <div class="chart-legend-inline">
+                  <span class="legend-dot green"></span><span>Vendas</span>
+                  <span class="legend-dot coral"></span><span>Gastos</span>
+                </div>
+              </div>
+              <div class="chart-container" id="chart-bar-container"></div>
+            </div>
+
+            <div class="card chart-card">
+              <div class="card-header">
+                <div>
+                  <h3>Gastos por Categoria</h3>
+                  <p class="card-subtitle" id="chart-donut-subtitle">Distribuição no mês selecionado</p>
+                </div>
+              </div>
+              <div class="donut-layout" id="chart-donut-container"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===================== ABA 2: TIRADAS DE LEITE ===================== -->
+        <section class="tab-panel" id="tab-leite" aria-label="Tiradas de Leite">
+          <div class="section-header">
+            <div>
+              <h3>Tiradas de Leite (Produção Diária)</h3>
+              <p class="section-subtitle">Registre a produção da manhã e da tarde por data</p>
+            </div>
+            <button class="btn btn-blue btn-lg" id="btn-novo-leite" type="button">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              <span>Registrar Tirada de Leite</span>
+            </button>
+          </div>
+
+          <div class="mini-stats-row mini-stats-4">
+            <div class="mini-stat blue">
+              <span class="mini-stat-label">Total no Período</span>
+              <strong id="leite-stat-total">0 L</strong>
+            </div>
+            <div class="mini-stat">
+              <span class="mini-stat-label">Média por Dia</span>
+              <strong id="leite-stat-media">0 L/dia</strong>
+            </div>
+            <div class="mini-stat amber">
+              <span class="mini-stat-label">☀️ Manhã</span>
+              <strong id="leite-stat-manha">0 L</strong>
+            </div>
+            <div class="mini-stat green">
+              <span class="mini-stat-label">🌇 Tarde</span>
+              <strong id="leite-stat-tarde">0 L</strong>
+            </div>
+          </div>
+
+          <div class="card destino-summary-bar" id="leite-destino-summary">
+            <span class="destino-chip">🧀 Queijo Pequeno: <strong id="leite-dest-pequeno">0 L</strong></span>
+            <span class="destino-chip">🧀 Queijo Grande: <strong id="leite-dest-grande">0 L</strong></span>
+            <span class="destino-chip">🥛 Consumo Próprio: <strong id="leite-dest-consumo">0 L</strong></span>
+          </div>
+
+          <div class="filter-bar card">
+            <div class="filter-group">
+              <label for="leite-filter-period">Período</label>
+              <select id="leite-filter-period" class="input">
+                <option value="month">Mês selecionado</option>
+                <option value="all">Todos os meses</option>
+              </select>
+            </div>
+            <div class="filter-group">
+              <label for="leite-filter-turno">Turno</label>
+              <select id="leite-filter-turno" class="input">
+                <option value="all">Manhã e Tarde</option>
+                <option value="manha">Somente Manhã</option>
+                <option value="tarde">Somente Tarde</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="records-list" id="leite-list"></div>
+        </section>
+
+        <!-- ===================== ABA 3: VENDAS DE QUEIJOS ===================== -->
+        <section class="tab-panel" id="tab-vendas" aria-label="Vendas de Queijos">
+          <div class="section-header">
+            <div>
+              <h3>Vendas de Queijos (Receitas)</h3>
+              <p class="section-subtitle">Acompanhe o estoque de queijos prontos, registre vendas e pagamentos</p>
+            </div>
+            <button class="btn btn-green btn-lg" id="btn-nova-venda" type="button">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              <span>Nova Venda</span>
+            </button>
+          </div>
+
+          <!-- Card de Estoque de Queijos Prontos -->
+          <div class="card cheese-stock-card" id="cheese-stock-card">
+            <div class="cheese-stock-info">
+              <span class="kpi-label">🧀 Estoque de Queijos Prontos para Venda</span>
+              <div class="cheese-stock-pills">
+                <span class="cheese-pill">Queijo Pequeno: <strong id="estoque-queijo-peq">0 peças</strong></span>
+                <span class="cheese-pill">Queijo Grande: <strong id="estoque-queijo-grd">0 peças</strong></span>
+              </div>
+            </div>
+            <button class="btn btn-outline btn-sm" id="btn-ajustar-estoque-queijos" type="button">Ajustar estoque</button>
+          </div>
+
+          <div class="mini-stats-row">
+            <div class="mini-stat green">
+              <span class="mini-stat-label">Total Arrecadado</span>
+              <strong id="vendas-stat-total">R$ 0,00</strong>
+            </div>
+            <div class="mini-stat">
+              <span class="mini-stat-label">Queijos Vendidos</span>
+              <strong id="vendas-stat-qtd">0 peças</strong>
+            </div>
+            <div class="mini-stat amber">
+              <span class="mini-stat-label">A Receber (Fiado)</span>
+              <strong id="vendas-stat-pendente">R$ 0,00</strong>
+            </div>
+          </div>
+
+          <div class="filter-bar card">
+            <div class="filter-group">
+              <label for="vendas-filter-period">Período</label>
+              <select id="vendas-filter-period" class="input">
+                <option value="month">Mês selecionado</option>
+                <option value="all">Todos os meses</option>
+              </select>
+            </div>
+            <div class="filter-group">
+              <label for="vendas-filter-status">Status</label>
+              <select id="vendas-filter-status" class="input">
+                <option value="all">Todos</option>
+                <option value="pago">Pago</option>
+                <option value="pendente">A Receber</option>
+              </select>
+            </div>
+            <div class="filter-group filter-search">
+              <label for="vendas-filter-search">Buscar</label>
+              <input type="search" id="vendas-filter-search" class="input" placeholder="Cliente, local ou observação..." />
+            </div>
+          </div>
+
+          <div class="records-list" id="vendas-list"></div>
+        </section>
+
+        <!-- ===================== ABA 4: COMPRAS E GASTOS ===================== -->
+        <section class="tab-panel" id="tab-gastos" aria-label="Compras e Gastos">
+          <div class="section-header">
+            <div>
+              <h3>Compras e Outros Gastos (Saídas)</h3>
+              <p class="section-subtitle">Controle insumos, cartões, Pix, embalagens e contas</p>
+            </div>
+            <button class="btn btn-coral btn-lg" id="btn-novo-gasto" type="button">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              <span>Novo Gasto / Compra</span>
+            </button>
+          </div>
+
+          <div class="mini-stats-row">
+            <div class="mini-stat coral">
+              <span class="mini-stat-label">Total no Filtro</span>
+              <strong id="gastos-stat-total">R$ 0,00</strong>
+            </div>
+            <div class="mini-stat">
+              <span class="mini-stat-label">Lançamentos</span>
+              <strong id="gastos-stat-count">0 itens</strong>
+            </div>
+            <div class="mini-stat amber">
+              <span class="mini-stat-label">Pendentes / Faturas</span>
+              <strong id="gastos-stat-pendente">R$ 0,00</strong>
+            </div>
+          </div>
+
+          <div class="filter-bar card">
+            <div class="filter-group">
+              <label for="gastos-filter-period">Período</label>
+              <select id="gastos-filter-period" class="input">
+                <option value="month">Mês selecionado</option>
+                <option value="all">Todos os meses</option>
+              </select>
+            </div>
+            <div class="filter-group">
+              <label for="gastos-filter-category">Categoria</label>
+              <select id="gastos-filter-category" class="input">
+                <option value="all">Todas as categorias</option>
+              </select>
+            </div>
+            <div class="filter-group">
+              <label for="gastos-filter-status">Status</label>
+              <select id="gastos-filter-status" class="input">
+                <option value="all">Todos</option>
+                <option value="pago">Pago</option>
+                <option value="pendente">Pendente</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="records-list" id="gastos-list"></div>
+        </section>
+
+        <!-- ===================== ABA 5: RAÇÃO, ESTOQUE E LEMBRETES ===================== -->
+        <section class="tab-panel" id="tab-racao" aria-label="Controle de Ração e Lembretes">
+          <!-- Estoque de Ração por Produto -->
+          <div class="section-header">
+            <div>
+              <h3>Estoque de Insumos / Ração</h3>
+              <p class="section-subtitle">Atualizado automaticamente nas compras e debitado nas batidas, com previsão de término</p>
+            </div>
+            <button class="btn btn-green btn-lg" id="btn-entrada-estoque" type="button">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              <span>Adicionar Insumo</span>
+            </button>
+          </div>
+
+          <div class="card stock-card" id="feed-stock-card"></div>
+          <div class="stock-products-grid" id="stock-products-list"></div>
+
+          <!-- Bloco 1: Formulação e Batida de Ração -->
+          <div class="section-header mt-section">
+            <div>
+              <h3>Formulação e Batida de Ração</h3>
+              <p class="section-subtitle">Registre a batida, informe o consumo diário (kg/dia) e acompanhe o saldo abatido dia a dia</p>
+            </div>
+            <button class="btn btn-amber btn-lg" id="btn-nova-racao" type="button">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              <span>Nova Formulação / Batida</span>
+            </button>
+          </div>
+
+          <div class="card feed-forecast-card" id="feed-forecast-card"></div>
+
+          <details class="card history-accordion" id="feed-history-details">
+            <summary class="accordion-summary">
+              <span>Histórico de batidas de ração (<span id="feed-history-count">0</span>)</span>
+              <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+            </summary>
+            <div class="records-list compact" id="racao-history-list"></div>
+          </details>
+        </section>
+
+        <!-- ===================== ABA 6: ATIVIDADES E LEMBRETES ===================== -->
+        <section class="tab-panel" id="tab-atividades" aria-label="Atividades e Lembretes">
+          <div class="section-header">
+            <div>
+              <h3>Atividades e Lembretes</h3>
+              <p class="section-subtitle">Manejo animal, aplicações, compras, ração e tarefas do dia</p>
+            </div>
+            <button class="btn btn-blue btn-lg" id="btn-novo-lembrete" type="button">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              <span>Nova Atividade / Lembrete</span>
+            </button>
+          </div>
+
+          <!-- Painel Completo de Alertas na Agenda -->
+          <div class="card alerts-panel" id="agenda-alerts-card">
+            <div class="card-header">
+              <div class="card-title-group">
+                <span class="title-icon amber">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                </span>
+                <div>
+                  <h3>Todos os Alertas (Próximos 7 dias)</h3>
+                  <p class="card-subtitle">Doses, insumos, batidas de ração e vencimentos</p>
+                </div>
+              </div>
+              <span class="pill pill-amber" id="agenda-alerts-count">0</span>
+            </div>
+            <div class="alerts-list" id="agenda-alerts-list"></div>
+          </div>
+
+          <!-- Painel de Notificações na Tela Bloqueada do iPhone -->
+          <div class="card notif-banner">
+            <div class="notif-banner-text">
+              <strong>📲 Aviso Diário às 06:00 na Tela do iPhone</strong>
+              <p class="card-subtitle">Envia os lembretes pendentes para o Calendário do iPhone para aparecerem na tela às <strong>06:00 da manhã</strong> do respectivo dia (sem alarme sonoro).</p>
+            </div>
+            <div class="record-actions" style="flex-wrap:wrap;">
+              <button class="btn btn-green btn-sm" id="btn-export-ics-all" type="button">📲 Sincronizar 06:00 no iPhone</button>
+              <button class="btn btn-outline btn-sm" id="btn-enable-notifs" type="button">🔔 Ativar Aviso Silencioso</button>
+            </div>
+          </div>
+
+          <div class="reminders-columns">
+            <div class="card reminders-box">
+              <div class="reminders-box-header">
+                <h4>Pendentes</h4>
+                <span class="pill pill-amber" id="lembretes-pendentes-count">0</span>
+              </div>
+              <div class="records-list compact" id="lembretes-pendentes-list"></div>
+            </div>
+
+            <div class="card reminders-box">
+              <div class="reminders-box-header">
+                <h4>Concluídos</h4>
+                <span class="pill pill-green" id="lembretes-concluidos-count">0</span>
+              </div>
+              <div class="records-list compact" id="lembretes-concluidos-list"></div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <!-- Bottom Navigation (Mobile - 5 Tabs) -->
+    <nav class="bottom-nav" aria-label="Navegação inferior">
+      <button class="bottom-nav-item active" data-tab="dashboard" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>
+        <span>Início</span>
+      </button>
+      <button class="bottom-nav-item" data-tab="leite" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg>
+        <span>Leite</span>
+      </button>
+      <button class="bottom-nav-item" data-tab="vendas" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+        <span>Vendas</span>
+      </button>
+      <button class="bottom-nav-item" data-tab="gastos" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+        <span>Gastos</span>
+      </button>
+      <button class="bottom-nav-item" data-tab="racao" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
+        <span>Ração</span>
+      </button>
+      <button class="bottom-nav-item" data-tab="atividades" type="button">
+        <span class="nav-icon-wrap">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+          <span class="bottom-badge hidden" id="bottom-alert-badge">0</span>
+        </span>
+        <span>Agenda</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- ===================== MODALS ===================== -->
+  <div class="modal-backdrop hidden" id="modal-backdrop">
+    <!-- Modal: Registrar Tirada de Leite -->
+    <div class="modal hidden" id="modal-leite" role="dialog" aria-modal="true" aria-labelledby="modal-leite-title">
+      <div class="modal-header">
+        <h3 id="modal-leite-title">Registrar Tirada de Leite</h3>
+        <button class="icon-btn modal-close" type="button" aria-label="Fechar">&times;</button>
+      </div>
+      <form id="form-leite" class="modal-body">
+        <input type="hidden" id="leite-id" />
+        <div class="form-row">
+          <div class="form-field">
+            <label for="leite-data">Data da tirada *</label>
+            <input type="date" id="leite-data" class="input" required />
+          </div>
+          <div class="form-field">
+            <label for="leite-turno">Período *</label>
+            <select id="leite-turno" class="input" required>
+              <option value="manha">☀️ Manhã</option>
+              <option value="tarde">🌇 Tarde</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-field">
+          <label for="leite-litros">Quantidade produzida (Litros) *</label>
+          <input type="number" id="leite-litros" class="input input-highlight-blue" step="any" min="0.1" placeholder="Ex: 28,5" required />
+        </div>
+
+        <div class="form-field">
+          <label for="leite-destino">Destino do leite *</label>
+          <select id="leite-destino" class="input" required>
+            <option value="queijo_pequeno">🧀 Queijo Pequeno</option>
+            <option value="queijo_grande">🧀 Queijo Grande</option>
+            <option value="consumo_proprio">🥛 Consumo Próprio</option>
+            <option value="fracionado">🔀 Fracionado (dividir litros)</option>
+          </select>
+        </div>
+
+        <div class="fracionado-box hidden" id="leite-fracionado-box">
+          <div class="fracionado-header">
+            <span>Divisão dos litros por destino</span>
+            <span class="pill pill-blue" id="leite-frac-status">Soma: 0 L</span>
+          </div>
+          <div class="form-row-3">
+            <div class="form-field">
+              <label for="leite-frac-pequeno">Queijo Pequeno (L)</label>
+              <input type="number" id="leite-frac-pequeno" class="input" step="any" min="0" placeholder="0" />
+            </div>
+            <div class="form-field">
+              <label for="leite-frac-grande">Queijo Grande (L)</label>
+              <input type="number" id="leite-frac-grande" class="input" step="any" min="0" placeholder="0" />
+            </div>
+            <div class="form-field">
+              <label for="leite-frac-consumo">Consumo Próprio (L)</label>
+              <input type="number" id="leite-frac-consumo" class="input" step="any" min="0" placeholder="0" />
+            </div>
+          </div>
+        </div>
+
+        <!-- Queijos produzidos -> entram no estoque de vendas -->
+        <div class="stock-credit-box" id="leite-queijos-box">
+          <div class="fracionado-header" style="color:var(--green); margin-bottom:8px;">
+            <span>🧀 Queijos produzidos (vão para o Estoque de Vendas)</span>
+          </div>
+          <div class="form-row">
+            <div class="form-field" id="leite-qtd-peq-wrap">
+              <label for="leite-qtd-pequeno">Queijos Pequenos feitos (peças)</label>
+              <input type="number" id="leite-qtd-pequeno" class="input" step="any" min="0" placeholder="Ex: 4" />
+            </div>
+            <div class="form-field" id="leite-qtd-grd-wrap">
+              <label for="leite-qtd-grande">Queijos Grandes feitos (peças)</label>
+              <input type="number" id="leite-qtd-grande" class="input" step="any" min="0" placeholder="Ex: 2" />
+            </div>
+          </div>
+        </div>
+
+        <div class="form-field">
+          <label for="leite-obs">Observações (opcional)</label>
+          <textarea id="leite-obs" class="input" rows="2" placeholder="Ex: 4 vacas ordenhadas, leite separado para queijo..."></textarea>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline modal-close">Cancelar</button>
+          <button type="submit" class="btn btn-blue">Salvar Tirada</button>
+        </div>
+      </form>
+    </div>
+
+    <!-- Modal: Nova/Editar Venda -->
+    <div class="modal hidden" id="modal-venda" role="dialog" aria-modal="true" aria-labelledby="modal-venda-title">
+      <div class="modal-header">
+        <h3 id="modal-venda-title">Nova Venda de Queijos</h3>
+        <button class="icon-btn modal-close" type="button" aria-label="Fechar">&times;</button>
+      </div>
+      <form id="form-venda" class="modal-body">
+        <input type="hidden" id="venda-id" />
+        <div class="form-row">
+          <div class="form-field">
+            <label for="venda-data">Data da venda *</label>
+            <input type="date" id="venda-data" class="input" required />
+          </div>
+          <div class="form-field">
+            <label for="venda-status">Status do pagamento *</label>
+            <select id="venda-status" class="input" required>
+              <option value="pago">Pago</option>
+              <option value="pendente">A Receber (Fiado/Pendente)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-field">
+          <label for="venda-tipo-queijo">Tipo de Queijo *</label>
+          <select id="venda-tipo-queijo" class="input" required>
+            <option value="pequeno">🧀 Queijo Pequeno</option>
+            <option value="grande">🧀 Queijo Grande</option>
+          </select>
+        </div>
+
+        <div class="form-row">
+          <div class="form-field">
+            <label for="venda-qtd">Quantidade vendida *</label>
+            <div class="input-addon-group">
+              <input type="number" id="venda-qtd" class="input" step="any" min="0.01" placeholder="Ex: 10" required />
+              <select id="venda-unidade" class="input unit-select" aria-label="Unidade">
+                <option value="peças">peças</option>
+                <option value="kg">kg</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-field">
+            <label for="venda-unitario">Valor unitário (R$) *</label>
+            <input type="number" id="venda-unitario" class="input" step="any" min="0.01" placeholder="Ex: 28,00" required />
+          </div>
+        </div>
+
+        <div class="form-field">
+          <label for="venda-total">Valor Total (R$) <span class="label-hint">(calculado automaticamente)</span></label>
+          <input type="number" id="venda-total" class="input input-highlight-green" step="any" readonly tabindex="-1" placeholder="0,00" required />
+        </div>
+
+        <div class="stock-debit-box">
+          <label class="checkbox-row">
+            <input type="checkbox" id="venda-abater-estoque" checked />
+            <span>Abater automaticamente do Estoque de Queijos (<strong id="venda-estoque-disponivel-label">0 peças</strong> disponíveis)</span>
+          </label>
+        </div>
+
+        <div class="form-field">
+          <label for="venda-cliente">Cliente ou Local da venda (opcional)</label>
+          <input type="text" id="venda-cliente" class="input" placeholder="Ex: Feira da cidade, Dona Maria, Mercadinho..." />
+        </div>
+
+        <div class="form-field">
+          <label for="venda-obs">Observações</label>
+          <textarea id="venda-obs" class="input" rows="2" placeholder="Ex: Queijo Minas Frescal, entrega na sexta..."></textarea>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline modal-close">Cancelar</button>
+          <button type="submit" class="btn btn-green">Salvar Venda</button>
+        </div>
+      </form>
+    </div>
+
+    <!-- Modal: Novo/Editar Gasto -->
+    <div class="modal hidden" id="modal-gasto" role="dialog" aria-modal="true" aria-labelledby="modal-gasto-title">
+      <div class="modal-header">
+        <h3 id="modal-gasto-title">Novo Gasto / Compra</h3>
+        <button class="icon-btn modal-close" type="button" aria-label="Fechar">&times;</button>
+      </div>
+      <form id="form-gasto" class="modal-body">
+        <input type="hidden" id="gasto-id" />
+        <div class="form-field">
+          <label for="gasto-descricao">Descrição do item *</label>
+          <input type="text" id="gasto-descricao" class="input" placeholder="Ex: Fubá 50kg, Farelo de Soja, Embalagens, Energia..." required />
+        </div>
+
+        <div class="form-field">
+          <label for="gasto-categoria">Categoria *</label>
+          <div class="category-row">
+            <select id="gasto-categoria" class="input" required></select>
+            <button type="button" class="btn btn-outline btn-sm" id="btn-toggle-new-cat" title="Criar nova categoria">+ Nova</button>
+          </div>
+          <div class="new-cat-box hidden" id="new-cat-box">
+            <input type="text" id="new-cat-input" class="input" placeholder="Nome da nova categoria..." />
+            <button type="button" class="btn btn-blue btn-sm" id="btn-save-new-cat">Adicionar</button>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-field">
+            <label for="gasto-qtd">Quantidade *</label>
+            <div class="input-addon-group">
+              <input type="number" id="gasto-qtd" class="input" step="any" min="0.01" value="1" required />
+              <select id="gasto-unidade" class="input unit-select" aria-label="Unidade">
+                <option value="un.">un.</option>
+                <option value="sacos">sacos</option>
+                <option value="kg">kg</option>
+                <option value="litros">litros</option>
+                <option value="pacotes">pacotes</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-field">
+            <label for="gasto-unitario">Valor Unitário (R$) *</label>
+            <input type="number" id="gasto-unitario" class="input" step="any" min="0.01" placeholder="Ex: 82,50" required />
+          </div>
+        </div>
+
+        <div class="form-field">
+          <label for="gasto-valor">Valor Total (R$) <span class="label-hint">(calculado automaticamente)</span></label>
+          <input type="number" id="gasto-valor" class="input input-highlight-coral" step="any" readonly tabindex="-1" placeholder="0,00" required />
+        </div>
+
+        <div class="form-row">
+          <div class="form-field">
+            <label for="gasto-data">Data da compra *</label>
+            <input type="date" id="gasto-data" class="input" required />
+          </div>
+          <div class="form-field">
+            <label for="gasto-pagamento">Forma de pagamento *</label>
+            <select id="gasto-pagamento" class="input" required>
+              <option value="Pix">Pix (Pago)</option>
+              <option value="Dinheiro">Dinheiro (Pago)</option>
+              <option value="Cartão Mercado Pago">Cartão Mercado Pago (Vence dia 10)</option>
+              <option value="Cartão Bradesco">Cartão Bradesco (Vence dia 8)</option>
+              <option value="Boleto / Outro">Boleto / Fiado / Outro</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-field">
+            <label for="gasto-status">Status *</label>
+            <select id="gasto-status" class="input" required>
+              <option value="pago">Pago</option>
+              <option value="pendente">Pendente</option>
+            </select>
+          </div>
+          <div class="form-field hidden" id="gasto-parcelas-wrap">
+            <label for="gasto-parcelas">Parcelas</label>
+            <select id="gasto-parcelas" class="input">
+              <option value="1">1x (à vista na fatura)</option>
+              <option value="2">2x</option>
+              <option value="3">3x</option>
+              <option value="4">4x</option>
+              <option value="5">5x</option>
+              <option value="6">6x</option>
+              <option value="10">10x</option>
+              <option value="12">12x</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-field hidden" id="gasto-vencimento-wrap">
+          <label for="gasto-vencimento">Data de Vencimento (1ª parcela) *</label>
+          <input type="date" id="gasto-vencimento" class="input" />
+        </div>
+
+        <!-- Peso do insumo para atualizar o estoque automaticamente -->
+        <div class="stock-credit-box hidden" id="gasto-estoque-box">
+          <label class="checkbox-row">
+            <input type="checkbox" id="gasto-somar-estoque" checked />
+            <span>Atualizar Estoque de Insumos automaticamente</span>
+          </label>
+          <div class="form-row" id="gasto-estoque-kg-wrap" style="margin-top:10px;">
+            <div class="form-field">
+              <label for="gasto-peso-unit">Peso de cada unidade (kg)</label>
+              <input type="number" id="gasto-peso-unit" class="input" step="any" min="0" placeholder="Ex: 50 (saco 50kg)" />
+            </div>
+            <div class="form-field">
+              <label for="gasto-estoque-kg">Peso total p/ estoque (kg)</label>
+              <input type="number" id="gasto-estoque-kg" class="input input-highlight-green" step="any" min="0" placeholder="Ex: 100" />
+            </div>
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline modal-close">Cancelar</button>
+          <button type="submit" class="btn btn-coral">Salvar Gasto</button>
+        </div>
+      </form>
+    </div>
+
+    <!-- Modal: Ajustar Estoque de Queijos -->
+    <div class="modal hidden" id="modal-estoque-queijos" role="dialog" aria-modal="true" aria-labelledby="modal-estoque-queijos-title">
+      <div class="modal-header">
+        <h3 id="modal-estoque-queijos-title">Ajustar Estoque de Queijos</h3>
+        <button class="icon-btn modal-close" type="button" aria-label="Fechar">&times;</button>
+      </div>
+      <form id="form-estoque-queijos" class="modal-body">
+        <p class="card-subtitle">Defina a quantidade atual de queijos prontos disponíveis para venda.</p>
+        <div class="form-row">
+          <div class="form-field">
+            <label for="ajuste-queijo-peq">🧀 Queijo Pequeno (peças) *</label>
+            <input type="number" id="ajuste-queijo-peq" class="input input-highlight-green" step="any" min="0" required />
+          </div>
+          <div class="form-field">
+            <label for="ajuste-queijo-grd">🧀 Queijo Grande (peças) *</label>
+            <input type="number" id="ajuste-queijo-grd" class="input input-highlight-green" step="any" min="0" required />
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline modal-close">Cancelar</button>
+          <button type="submit" class="btn btn-green">Salvar Estoque</button>
+        </div>
+      </form>
+    </div>
+
+    <!-- Modal: Entrada / Ajuste de Insumo no Estoque -->
+    <div class="modal hidden" id="modal-estoque" role="dialog" aria-modal="true" aria-labelledby="modal-estoque-title">
+      <div class="modal-header">
+        <h3 id="modal-estoque-title">Adicionar Insumo ao Estoque</h3>
+        <button class="icon-btn modal-close" type="button" aria-label="Fechar">&times;</button>
+      </div>
+      <form id="form-estoque" class="modal-body">
+        <input type="hidden" id="estoque-id" />
+        <div class="form-field">
+          <label for="estoque-nome">Nome do insumo / produto *</label>
+          <input type="text" id="estoque-nome" class="input" placeholder="Ex: Fubá, Farelo de Soja, Núcleo Mineral..." required />
+        </div>
+        <div class="form-row">
+          <div class="form-field">
+            <label for="estoque-tipo">Movimentação</label>
+            <select id="estoque-tipo" class="input">
+              <option value="entrada">➕ Somar ao estoque (kg)</option>
+              <option value="ajuste">⚖️ Definir saldo exato (kg)</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label for="estoque-kg">Peso (kg) *</label>
+            <input type="number" id="estoque-kg" class="input input-highlight-green" step="any" min="0" placeholder="Ex: 100" required />
+          </div>
+        </div>
+        <div class="form-field">
+          <label for="estoque-consumo">Consumo diário deste insumo (kg/dia) <span class="label-hint">(calculado na formulação ou ajuste aqui)</span></label>
+          <input type="number" id="estoque-consumo" class="input" step="any" min="0" placeholder="Ex: 5" />
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline modal-close">Cancelar</button>
+          <button type="submit" class="btn btn-green">Salvar Estoque</button>
+        </div>
+      </form>
+    </div>
+
+    <!-- Modal: Registrar / Alterar Consumo Diário de Ração -->
+    <div class="modal hidden" id="modal-consumo-racao" role="dialog" aria-modal="true" aria-labelledby="modal-consumo-racao-title">
+      <div class="modal-header">
+        <h3 id="modal-consumo-racao-title">Consumo Diário de Ração (Manhã e Tarde)</h3>
+        <button class="icon-btn modal-close" type="button" aria-label="Fechar">&times;</button>
+      </div>
+      <form id="form-consumo-racao" class="modal-body">
+        <p class="card-subtitle">Por padrão, o app abate o consumo fixo (ex.: 2,5 kg manhã + 2,5 kg tarde). Use esta tela se quiser registrar ou alterar o valor de um dia específico.</p>
+        <div class="form-field">
+          <label for="consumo-racao-data">Data *</label>
+          <input type="date" id="consumo-racao-data" class="input" required />
+        </div>
+        <div class="form-row">
+          <div class="form-field">
+            <label for="consumo-racao-manha">☀️ Manhã (kg) *</label>
+            <input type="number" id="consumo-racao-manha" class="input" step="any" min="0" value="2.5" required />
+          </div>
+          <div class="form-field">
+            <label for="consumo-racao-tarde">🌇 Tarde (kg) *</label>
+            <input type="number" id="consumo-racao-tarde" class="input" step="any" min="0" value="2.5" required />
+          </div>
+        </div>
+        <div class="form-field">
+          <label for="consumo-racao-obs">Observação (opcional)</label>
+          <input type="text" id="consumo-racao-obs" class="input" placeholder="Ex: Iniciado à tarde, aumento de dose..." />
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline modal-close">Cancelar</button>
+          <button type="submit" class="btn btn-amber">Salvar Consumo do Dia</button>
+        </div>
+      </form>
+    </div>
+
+    <!-- Modal: Registrar Batida de Ração -->
+    <div class="modal hidden" id="modal-racao" role="dialog" aria-modal="true" aria-labelledby="modal-racao-title">
+      <div class="modal-header">
+        <h3 id="modal-racao-title">Registrar Batida de Ração</h3>
+        <button class="icon-btn modal-close" type="button" aria-label="Fechar">&times;</button>
+      </div>
+      <form id="form-racao" class="modal-body">
+        <input type="hidden" id="racao-id" />
+        <div class="form-field">
+          <label for="racao-data">Data em que a ração foi feita *</label>
+          <input type="date" id="racao-data" class="input" required />
+        </div>
+
+        <div class="form-row-3">
+          <div class="form-field">
+            <label for="racao-qtd">Quantidade feita (kg) *</label>
+            <input type="number" id="racao-qtd" class="input" step="any" min="0.1" placeholder="Ex: 50 ou 100" required />
+          </div>
+          <div class="form-field">
+            <label for="racao-gasto-dia">Consumo diário (kg/dia) *</label>
+            <input type="number" id="racao-gasto-dia" class="input" step="any" min="0.1" placeholder="Ex: 5" required />
+          </div>
+          <div class="form-field">
+            <label for="racao-dias">Duração (dias) *</label>
+            <input type="number" id="racao-dias" class="input" step="1" min="1" placeholder="Ex: 10" required />
+          </div>
+        </div>
+
+        <div class="stock-debit-box">
+          <label class="checkbox-row">
+            <input type="checkbox" id="racao-debitar-estoque" checked />
+            <span>Debitar do Estoque (<strong id="racao-estoque-atual-label">0 kg</strong> disponíveis)</span>
+          </label>
+          <div id="racao-produtos-debit-wrap" class="racao-produtos-debit hidden"></div>
+        </div>
+
+        <div class="stock-debit-box">
+          <label class="checkbox-row">
+            <input type="checkbox" id="racao-criar-lembrete" checked />
+            <span>Criar lembrete automático para a próxima batida</span>
+          </label>
+        </div>
+
+        <div class="forecast-preview" id="racao-preview">
+          Previsão da próxima batida: <strong>--/--/----</strong>
+        </div>
+
+        <div class="form-field">
+          <label for="racao-obs">Observações / Fórmula (opcional)</label>
+          <textarea id="racao-obs" class="input" rows="2" placeholder="Ex: Fubá + Farelo de Soja + Núcleo Mineral..."></textarea>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline modal-close">Cancelar</button>
+          <button type="submit" class="btn btn-amber">Salvar Batida</button>
+        </div>
+      </form>
+    </div>
+
+    <!-- Modal: Novo/Editar Lembrete -->
+    <div class="modal hidden" id="modal-lembrete" role="dialog" aria-modal="true" aria-labelledby="modal-lembrete-title">
+      <div class="modal-header">
+        <h3 id="modal-lembrete-title">Novo Lembrete</h3>
+        <button class="icon-btn modal-close" type="button" aria-label="Fechar">&times;</button>
+      </div>
+      <form id="form-lembrete" class="modal-body">
+        <input type="hidden" id="lembrete-id" />
+        <div class="form-field">
+          <label for="lembrete-titulo">Título *</label>
+          <input type="text" id="lembrete-titulo" class="input" placeholder="Ex: Fazer ração, Aplicar Catosal, Comprar embalagens..." required />
+        </div>
+
+        <div class="form-row">
+          <div class="form-field">
+            <label for="lembrete-data">Data *</label>
+            <input type="date" id="lembrete-data" class="input" required />
+          </div>
+          <div class="form-field">
+            <label for="lembrete-tipo">Tipo *</label>
+            <select id="lembrete-tipo" class="input" required>
+              <option value="Fazer Ração">Fazer Ração</option>
+              <option value="Manejo Animal">Manejo Animal</option>
+              <option value="Compras">Compras</option>
+              <option value="Pessoal/Outros">Pessoal/Outros</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-field">
+          <label for="lembrete-repetir">Repetição</label>
+          <select id="lembrete-repetir" class="input">
+            <option value="unico">Único (não repete)</option>
+            <option value="semanal">Semanal (a cada 7 dias)</option>
+            <option value="mensal">Mensal (todo mês)</option>
+          </select>
+        </div>
+
+        <div class="form-field">
+          <label for="lembrete-obs">Observações</label>
+          <textarea id="lembrete-obs" class="input" rows="2" placeholder="Detalhes importantes..."></textarea>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline modal-close">Cancelar</button>
+          <button type="submit" class="btn btn-blue">Salvar Lembrete</button>
+        </div>
+      </form>
+    </div>
+
+    <!-- Modal: Exportar Relatórios e Backup -->
+    <div class="modal hidden" id="modal-data" role="dialog" aria-modal="true" aria-labelledby="modal-data-title">
+      <div class="modal-header">
+        <h3 id="modal-data-title">Relatórios e Backup de Dados</h3>
+        <button class="icon-btn modal-close" type="button" aria-label="Fechar">&times;</button>
+      </div>
+      <div class="modal-body data-modal-body">
+        <div class="data-section">
+          <h4>☁️ Sincronização Automática — Google Planilhas</h4>
+          <p class="data-desc">Cole o link do Web App da sua planilha no Google Drive para atualizar automaticamente a cada alteração e fazer backup diário completo às 23:00.</p>
+          <div class="form-field" style="margin-bottom:10px;">
+            <label for="sheets-webhook-url">URL do Google Apps Script</label>
+            <input type="url" id="sheets-webhook-url" class="input" placeholder="https://script.google.com/macros/s/.../exec" />
+          </div>
+          <label class="checkbox-row" style="margin-bottom:10px;">
+            <input type="checkbox" id="sheets-auto-sync" checked />
+            <span>Backup automático ao salvar e todo dia às 23:00</span>
+          </label>
+          <div class="data-btn-grid">
+            <button type="button" class="btn btn-green" id="btn-save-sheets-url">Salvar Conexão</button>
+            <button type="button" class="btn btn-blue" id="btn-sync-sheets-now">☁️ Sincronizar Agora</button>
+          </div>
+          <p class="data-desc" id="sheets-sync-status" style="margin-top:8px; margin-bottom:0;">Status: não configurado</p>
+        </div>
+
+        <hr class="divider" />
+
+        <div class="data-section">
+          <h4>Exportar Relatório (CSV / Excel)</h4>
+          <p class="data-desc">Baixe planilhas com Vendas, Gastos e Tiradas de Leite prontas para o Excel.</p>
+          <div class="data-btn-grid">
+            <button type="button" class="btn btn-green" id="btn-export-csv-month">Relatório do Mês (CSV)</button>
+            <button type="button" class="btn btn-outline" id="btn-export-csv-all">Relatório Completo (CSV)</button>
+          </div>
+        </div>
+
+        <hr class="divider" />
+
+        <div class="data-section">
+          <h4>Backup de Segurança (JSON)</h4>
+          <p class="data-desc">Salve uma cópia completa dos seus dados para guardar ou transferir para outro aparelho.</p>
+          <div class="data-btn-grid">
+            <button type="button" class="btn btn-blue" id="btn-backup-json">Fazer Backup (JSON)</button>
+            <label class="btn btn-outline file-btn">
+              Restaurar Backup (JSON)
+              <input type="file" id="input-restore-json" accept="application/json,.json" hidden />
+            </label>
+          </div>
+        </div>
+
+        <hr class="divider" />
+
+        <div class="data-section">
+          <h4>Manutenção</h4>
+          <div class="data-btn-grid">
+            <button type="button" class="btn btn-outline btn-sm" id="btn-reset-demo">Carregar Dados de Exemplo</button>
+            <button type="button" class="btn btn-danger-outline btn-sm" id="btn-clear-all">Limpar Todos os Dados</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast-container" id="toast-container" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>

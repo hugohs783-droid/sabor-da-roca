@@ -1,0 +1,24 @@
+{
+  "name": "Sabor da Roça — Queijos Artesanais",
+  "short_name": "Sabor da Roça",
+  "description": "Gestão de Produção de Queijos, Controle de Ração, Gastos e Lembretes",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#174326",
+  "theme_color": "#102f1b",
+  "lang": "pt-BR",
+  "icons": [
+    {
+      "src": "./apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
