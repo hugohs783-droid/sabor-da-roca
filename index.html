@@ -320,11 +320,13 @@
               </select>
             </div>
             <div class="filter-group">
-              <label for="vendas-filter-status">Status</label>
+              <label for="vendas-filter-status">Status / Tipo</label>
               <select id="vendas-filter-status" class="input">
                 <option value="all">Todos</option>
-                <option value="pago">Pago</option>
-                <option value="pendente">A Receber</option>
+                <option value="pago">Venda — Pago</option>
+                <option value="pendente">Venda — A Receber</option>
+                <option value="doacao">🎁 Doação</option>
+                <option value="amostra">🧀 Amostra</option>
               </select>
             </div>
             <div class="filter-group filter-search">
@@ -625,10 +627,28 @@
         <input type="hidden" id="venda-id" />
         <div class="form-row">
           <div class="form-field">
-            <label for="venda-data">Data da venda *</label>
-            <input type="date" id="venda-data" class="input" required />
+            <label for="venda-tipo-saida">Tipo de saída *</label>
+            <select id="venda-tipo-saida" class="input" required>
+              <option value="venda">💰 Venda</option>
+              <option value="doacao">🎁 Doação</option>
+              <option value="amostra">🧀 Amostra</option>
+            </select>
           </div>
           <div class="form-field">
+            <label for="venda-data">Data *</label>
+            <input type="date" id="venda-data" class="input" required />
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-field">
+            <label for="venda-tipo-queijo">Tipo de Queijo *</label>
+            <select id="venda-tipo-queijo" class="input" required>
+              <option value="pequeno">🧀 Queijo Pequeno</option>
+              <option value="grande">🧀 Queijo Grande</option>
+            </select>
+          </div>
+          <div class="form-field" id="venda-status-wrap">
             <label for="venda-status">Status do pagamento *</label>
             <select id="venda-status" class="input" required>
               <option value="pago">Pago</option>
@@ -637,17 +657,9 @@
           </div>
         </div>
 
-        <div class="form-field">
-          <label for="venda-tipo-queijo">Tipo de Queijo *</label>
-          <select id="venda-tipo-queijo" class="input" required>
-            <option value="pequeno">🧀 Queijo Pequeno</option>
-            <option value="grande">🧀 Queijo Grande</option>
-          </select>
-        </div>
-
         <div class="form-row">
           <div class="form-field">
-            <label for="venda-qtd">Quantidade vendida *</label>
+            <label for="venda-qtd">Quantidade *</label>
             <div class="input-addon-group">
               <input type="number" id="venda-qtd" class="input" step="any" min="0.01" placeholder="Ex: 10" required />
               <select id="venda-unidade" class="input unit-select" aria-label="Unidade">
@@ -656,13 +668,13 @@
               </select>
             </div>
           </div>
-          <div class="form-field">
+          <div class="form-field" id="venda-unitario-wrap">
             <label for="venda-unitario">Valor unitário (R$) *</label>
             <input type="number" id="venda-unitario" class="input" step="any" min="0.01" placeholder="Ex: 28,00" required />
           </div>
         </div>
 
-        <div class="form-field">
+        <div class="form-field" id="venda-total-wrap">
           <label for="venda-total">Valor Total (R$) <span class="label-hint">(calculado automaticamente)</span></label>
           <input type="number" id="venda-total" class="input input-highlight-green" step="any" readonly tabindex="-1" placeholder="0,00" required />
         </div>

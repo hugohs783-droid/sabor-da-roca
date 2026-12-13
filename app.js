@@ -1164,7 +1164,13 @@
 
     const filtered = state.vendas
       .filter((v) => (period === 'month' ? v.data.startsWith(selectedMonth) : true))
-      .filter((v) => (statusFilter === 'all' ? true : v.status === statusFilter))
+      .filter((v) => {
+        const tipoSaida = v.tipoSaida || 'venda';
+        if (statusFilter === 'all') return true;
+        if (statusFilter === 'doacao') return tipoSaida === 'doacao';
+        if (statusFilter === 'amostra') return tipoSaida === 'amostra';
+        return tipoSaida === 'venda' && v.status === statusFilter;
+      })
       .filter((v) => {
         if (!query) return true;
         return (
@@ -1174,36 +1180,53 @@
       })
       .sort((a, b) => b.data.localeCompare(a.data));
 
-    const totalValor = filtered.reduce((s, v) => s + (Number(v.valorTotal) || 0), 0);
-    const totalPendente = filtered
+    const apenasVendas = filtered.filter((v) => (v.tipoSaida || 'venda') === 'venda');
+    const doacoesAmostras = filtered.filter((v) => (v.tipoSaida || 'venda') !== 'venda');
+
+    const totalValor = apenasVendas.reduce((s, v) => s + (Number(v.valorTotal) || 0), 0);
+    const totalPendente = apenasVendas
       .filter((v) => v.status === 'pendente')
       .reduce((s, v) => s + (Number(v.valorTotal) || 0), 0);
 
     document.getElementById('vendas-stat-total').textContent = formatCurrency(totalValor);
-    document.getElementById('vendas-stat-qtd').textContent = summarizeQuantities(filtered);
+    const qtdVendidaTxt = summarizeQuantities(apenasVendas);
+    document.getElementById('vendas-stat-qtd').textContent = doacoesAmostras.length
+      ? `${qtdVendidaTxt} (+${summarizeQuantities(doacoesAmostras)} doação/amostra)`
+      : qtdVendidaTxt;
     document.getElementById('vendas-stat-pendente').textContent = formatCurrency(totalPendente);
 
     const listEl = document.getElementById('vendas-list');
     if (!filtered.length) {
       listEl.innerHTML = `
         <div class="empty-state">
-          <strong>Nenhuma venda encontrada</strong>
-          <p>Clique em "+ Nova Venda" para registrar sua primeira venda de queijos neste filtro.</p>
+          <strong>Nenhum registro encontrado</strong>
+          <p>Clique em "+ Nova Venda" para registrar vendas, doações ou amostras de queijos.</p>
         </div>
       `;
       return;
     }
 
     listEl.innerHTML = filtered.map((v) => {
+      const tipoSaida = v.tipoSaida || 'venda';
+      const isVenda = tipoSaida === 'venda';
       const isPago = v.status === 'pago';
-      const unitTxt = v.valorUnitario ? `${formatCurrency(v.valorUnitario)} / ${v.unidade === 'kg' ? 'kg' : 'peça'}` : '';
+      const unitTxt = isVenda && v.valorUnitario ? `${formatCurrency(v.valorUnitario)} / ${v.unidade === 'kg' ? 'kg' : 'peça'}` : '';
       const tipoLabel = v.tipoQueijo === 'grande' ? '🧀 Queijo Grande' : v.tipoQueijo === 'pequeno' ? '🧀 Queijo Pequeno' : '';
+      const statusBadge = tipoSaida === 'doacao'
+        ? '<span class="pill pill-blue">🎁 Doação</span>'
+        : tipoSaida === 'amostra'
+          ? '<span class="pill pill-amber">🧀 Amostra</span>'
+          : `<span class="pill ${isPago ? 'pill-green' : 'pill-amber'}">${isPago ? 'Pago' : 'A Receber'}</span>`;
+      const priceHtml = isVenda
+        ? `<div class="record-price green">${formatCurrency(v.valorTotal)}</div>${unitTxt ? `<div class="record-unit-price">${unitTxt}</div>` : ''}`
+        : `<div class="record-price" style="color:var(--text-muted);">${tipoSaida === 'doacao' ? 'Doação' : 'Amostra'}</div>`;
+
       return `
         <article class="record-card">
           <div class="record-main">
             <div class="record-top-line">
               <span class="record-title">${formatNumber(v.quantidade)} ${escapeHtml(v.unidade || 'peças')} ${tipoLabel ? '— ' + tipoLabel : 'de queijo'}</span>
-              <span class="pill ${isPago ? 'pill-green' : 'pill-amber'}">${isPago ? 'Pago' : 'A Receber'}</span>
+              ${statusBadge}
               ${v.abateuEstoque ? '<span class="pill pill-gray">Abatido do estoque</span>' : ''}
             </div>
             <div class="record-meta">
@@ -1214,11 +1237,10 @@
           </div>
           <div class="record-right">
             <div class="record-amount">
-              <div class="record-price green">${formatCurrency(v.valorTotal)}</div>
-              ${unitTxt ? `<div class="record-unit-price">${unitTxt}</div>` : ''}
+              ${priceHtml}
             </div>
             <div class="record-actions">
-              ${!isPago ? `<button class="btn btn-green btn-sm" data-action="mark-venda-pago" data-id="${v.id}" type="button" title="Marcar como Pago">✓ Pago</button>` : ''}
+              ${isVenda && !isPago ? `<button class="btn btn-green btn-sm" data-action="mark-venda-pago" data-id="${v.id}" type="button" title="Marcar como Pago">✓ Pago</button>` : ''}
               <button class="btn btn-outline btn-sm" data-action="edit-venda" data-id="${v.id}" type="button">Editar</button>
               <button class="btn btn-danger-outline btn-sm" data-action="delete-venda" data-id="${v.id}" type="button" aria-label="Excluir venda">Excluir</button>
             </div>
@@ -1665,9 +1687,25 @@
     document.getElementById('venda-estoque-disponivel-label').textContent = `${formatNumber(disp)} ${disp === 1 ? 'peça' : 'peças'}`;
   }
 
+  function syncVendaTipoSaidaUI() {
+    const tipoSaida = document.getElementById('venda-tipo-saida').value;
+    const isVenda = tipoSaida === 'venda';
+    document.getElementById('venda-status-wrap').classList.toggle('hidden', !isVenda);
+    document.getElementById('venda-unitario-wrap').classList.toggle('hidden', !isVenda);
+    document.getElementById('venda-total-wrap').classList.toggle('hidden', !isVenda);
+    document.getElementById('venda-unitario').required = isVenda;
+    document.getElementById('venda-total').required = isVenda;
+    document.getElementById('venda-status').required = isVenda;
+    if (!isVenda) {
+      document.getElementById('venda-unitario').value = '';
+      document.getElementById('venda-total').value = '0.00';
+    }
+  }
+
   function openVendaForm(venda = null) {
-    document.getElementById('modal-venda-title').textContent = venda ? 'Editar Venda de Queijos' : 'Nova Venda de Queijos';
+    document.getElementById('modal-venda-title').textContent = venda ? 'Editar Saída de Queijos' : 'Nova Venda / Doação / Amostra';
     document.getElementById('venda-id').value = venda ? venda.id : '';
+    document.getElementById('venda-tipo-saida').value = venda && venda.tipoSaida ? venda.tipoSaida : 'venda';
     document.getElementById('venda-data').value = venda ? venda.data : todayStr();
     document.getElementById('venda-status').value = venda ? venda.status : 'pago';
     document.getElementById('venda-tipo-queijo').value = venda && venda.tipoQueijo ? venda.tipoQueijo : 'pequeno';
@@ -1678,6 +1716,7 @@
     document.getElementById('venda-abater-estoque').checked = venda ? Boolean(venda.abateuEstoque) : true;
     document.getElementById('venda-cliente').value = venda ? (venda.cliente || '') : '';
     document.getElementById('venda-obs').value = venda ? (venda.obs || '') : '';
+    syncVendaTipoSaidaUI();
     updateVendaEstoqueLabel();
     openModal('modal-venda');
   }
@@ -1707,6 +1746,7 @@
     qtdEl.addEventListener('input', calcTotal);
     unitEl.addEventListener('input', calcTotal);
     document.getElementById('venda-tipo-queijo').addEventListener('change', updateVendaEstoqueLabel);
+    document.getElementById('venda-tipo-saida').addEventListener('change', syncVendaTipoSaidaUI);
   }
 
   // --- GASTO ---
@@ -2625,14 +2665,16 @@
       showToast('Estoque de queijos atualizado!', 'success');
     });
 
-    // Submit: Venda (total sempre automático pelo valor unitário + abate no estoque de queijos)
+    // Submit: Venda / Doação / Amostra (total automático + abate no estoque de queijos)
     document.getElementById('form-venda').addEventListener('submit', (e) => {
       e.preventDefault();
       const id = document.getElementById('venda-id').value;
+      const tipoSaida = document.getElementById('venda-tipo-saida').value || 'venda';
+      const isVenda = tipoSaida === 'venda';
       const tipoQueijo = document.getElementById('venda-tipo-queijo').value;
       const quantidade = parseFloat(document.getElementById('venda-qtd').value);
-      const valorUnitario = parseFloat(document.getElementById('venda-unitario').value);
-      const valorTotal = Number((quantidade * valorUnitario).toFixed(2));
+      const valorUnitario = isVenda ? (parseFloat(document.getElementById('venda-unitario').value) || 0) : 0;
+      const valorTotal = isVenda ? Number((quantidade * valorUnitario).toFixed(2)) : 0;
       const abaterEstoque = document.getElementById('venda-abater-estoque').checked;
 
       if (id) {
@@ -2650,6 +2692,7 @@
       const record = {
         id: id || uid(),
         data: document.getElementById('venda-data').value,
+        tipoSaida,
         tipoQueijo,
         quantidade,
         unidade: document.getElementById('venda-unidade').value,
@@ -2657,19 +2700,20 @@
         valorTotal,
         abateuEstoque: abaterEstoque,
         cliente: document.getElementById('venda-cliente').value.trim(),
-        status: document.getElementById('venda-status').value,
+        status: isVenda ? document.getElementById('venda-status').value : tipoSaida,
         obs: document.getElementById('venda-obs').value.trim()
       };
 
+      const labelSaida = tipoSaida === 'doacao' ? 'Doação' : tipoSaida === 'amostra' ? 'Amostra' : 'Venda';
       if (id) {
         state.vendas = state.vendas.map((v) => (v.id === id ? record : v));
-        showToast('Venda atualizada!', 'success');
+        showToast(`${labelSaida} atualizada!`, 'success');
       } else {
         state.vendas.push(record);
         showToast(
           abaterEstoque
-            ? `Venda registrada e -${formatNumber(quantidade)} abatido(s) do estoque!`
-            : 'Venda registrada com sucesso!',
+            ? `${labelSaida} registrada e -${formatNumber(quantidade)} abatido(s) do estoque!`
+            : `${labelSaida} registrada com sucesso!`,
           'success'
         );
       }
